@@ -200,7 +200,13 @@ public:
           fBufferAlloc(false)
     {
         char strBuf[0xff+1];
+        const float rounded = d_roundToInt(value);
 
+        if (d_isEqual(rounded, value))
+        {
+            std::snprintf(strBuf, 0xff, "%.1f", value);
+        }
+        else
         {
             const ScopedSafeLocale ssl;
             std::snprintf(strBuf, 0xff, "%.12g", static_cast<double>(value));
@@ -220,7 +226,13 @@ public:
           fBufferAlloc(false)
     {
         char strBuf[0xff+1];
+        const double rounded = d_roundToInt(value);
 
+        if (d_isEqual(rounded, value))
+        {
+            std::snprintf(strBuf, 0xff, "%.1f", value);
+        }
+        else
         {
             const ScopedSafeLocale ssl;
             std::snprintf(strBuf, 0xff, "%.24g", value);
