@@ -974,7 +974,7 @@ typedef int (*GSourceFunc)(void*);
 // --------------------------------------------------------------------------------------------------------------------
 
 #define SIZEOF_QApplication 16
-#define SIZEOF_QByteArray 24
+#define SIZEOF_QByteArray 32
 #define SIZEOF_QColor 16
 #define SIZEOF_QContextMenuEvent 64
 #define SIZEOF_QEvent 24
