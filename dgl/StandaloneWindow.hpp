@@ -29,20 +29,47 @@ class StandaloneWindow : public Window,
 {
 public:
    /**
-      Constructor without parent.
+      Constructor for a regular, standalone window.
     */
-    StandaloneWindow(Application& app)
+    explicit StandaloneWindow(Application& app)
       : Window(app),
         TopLevelWidget((Window&)*this),
         sgc((Window&)*this) {}
 
    /**
-      Constructor with a transient parent window, typically used to run as modal.
+      Constructor for a modal window, by having another window as its transient parent.
+      The Application instance must be the same between the 2 windows.
     */
-    StandaloneWindow(Application& app, Window& transientParentWindow)
+    explicit StandaloneWindow(Application& app, Window& transientParentWindow)
       : Window(app, transientParentWindow),
         TopLevelWidget((Window&)*this),
         sgc((Window&)*this, transientParentWindow) {}
+
+   /**
+      Constructor for an embed Window without known size,
+      typically used in modules or plugins that run inside another host.
+    */
+    explicit StandaloneWindow(Application& app,
+                              uintptr_t parentWindowHandle,
+                              double scaleFactor,
+                              bool resizable)
+      : Window(app, parentWindowHandle, scaleFactor, resizable),
+        TopLevelWidget((Window&)*this),
+        sgc((Window&)*this) {}
+
+   /**
+      Constructor for an embed Window with known size,
+      typically used in modules or plugins that run inside another host.
+    */
+    explicit StandaloneWindow(Application& app,
+                              uintptr_t parentWindowHandle,
+                              uint width,
+                              uint height,
+                              double scaleFactor,
+                              bool resizable)
+      : Window(app, parentWindowHandle, width, height, scaleFactor, resizable),
+        TopLevelWidget((Window&)*this),
+        sgc((Window&)*this) {}
 
    /**
       Clear current graphics context.
