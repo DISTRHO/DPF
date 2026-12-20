@@ -18,6 +18,7 @@
 #define DGL_NANO_WIDGET_HPP_INCLUDED
 
 #include "Color.hpp"
+#include "Geometry.hpp"
 #include "OpenGL.hpp"
 #include "SubWidget.hpp"
 #include "TopLevelWidget.hpp"
@@ -745,9 +746,25 @@ public:
     void moveTo(float x, float y);
 
    /**
+      Starts new sub-path with specified point as first point.
+    */
+    void moveTo(const Point<float>& pos)
+    {
+        moveTo(pos.getX(), pos.getY());
+    }
+
+   /**
       Adds line segment from the last point in the path to the specified point.
     */
     void lineTo(float x, float y);
+
+   /**
+      Adds line segment from the last point in the path to the specified point.
+    */
+    void lineTo(const Point<float>& pos)
+    {
+        lineTo(pos.getX(), pos.getY());
+    }
 
    /**
       Adds cubic bezier segment from last point in the path via two control points to the specified point.
