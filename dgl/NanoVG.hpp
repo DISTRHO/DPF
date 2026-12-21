@@ -518,6 +518,14 @@ public:
     void translate(float x, float y);
 
    /**
+      Translates current coordinate system.
+    */
+    void translate(const Point<float>& pos)
+    {
+        translate(pos.getX(), pos.getY());
+    }
+
+   /**
       Rotates current coordinate system. Angle is specified in radians.
     */
     void rotate(float angle);
@@ -684,6 +692,12 @@ public:
       The gradient is transformed by the current transform when it is passed to fillPaint() or strokePaint().
     */
     Paint linearGradient(float sx, float sy, float ex, float ey, const Color& icol, const Color& ocol);
+
+   /** Overloaded call. */
+    Paint linearGradient(const Point<float>& s, const Point<float>& e, const Color& icol, const Color& ocol)
+    {
+        return linearGradient(s.getX(), s.getY(), e.getX(), e.getY(), icol, ocol);
+    }
 
    /**
       Creates and returns a box gradient. Box gradient is a feathered rounded rectangle, it is useful for rendering
