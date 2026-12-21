@@ -80,7 +80,7 @@ public:
     /*
      * Simple const char string.
      */
-    explicit String(const char* const strBuf) noexcept
+    String(const char* const strBuf) noexcept
         : fBuffer(_null()),
           fBufferLen(0),
           fBufferAlloc(false)
