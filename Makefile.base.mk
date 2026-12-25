@@ -837,8 +837,8 @@ features:
 # Extra rules for MOD Audio stuff
 
 # NOTE: path must be absolute
-WORKDIR ?= $(HOME)/mod-workdir
-MOD_ENVIRONMENT = \
+WORKDIR ?= $(HOME)/darkglass-linux-workdir
+DG_BUILDER_ENVIRONMENT = \
 	AR=${1}/host/usr/bin/${2}-gcc-ar \
 	CC=${1}/host/usr/bin/${2}-gcc \
 	CPP=${1}/host/usr/bin/${2}-cpp \
@@ -847,67 +847,22 @@ MOD_ENVIRONMENT = \
 	PKG_CONFIG=${1}/host/usr/bin/pkg-config \
 	PKG_CONFIG_PATH="${1}/staging/usr/lib/pkgconfig" \
 	STRIP=${1}/host/usr/bin/${2}-strip \
-	CFLAGS="-I${1}/staging/usr/include $(EXTRA_MOD_FLAGS)" \
+	CFLAGS="-I${1}/staging/usr/include" \
 	CPPFLAGS= \
-	CXXFLAGS="-I${1}/staging/usr/include $(EXTRA_MOD_FLAGS)" \
-	LDFLAGS="-L${1}/staging/usr/lib $(EXTRA_MOD_FLAGS)" \
+	CXXFLAGS="-I${1}/staging/usr/include" \
+	LDFLAGS="-L${1}/staging/usr/lib" \
 	EXE_WRAPPER="qemu-${3}-static -L ${1}/target" \
 	HAVE_CAIRO=false \
 	HAVE_OPENGL=false \
-	MOD_BUILD=true \
+	DG_BUILDER=true \
 	NOOPT=true
 
 darkglass-anagram:
-	$(MAKE) $(call MOD_ENVIRONMENT,$(WORKDIR)/darkglass-anagram,aarch64-modaudio.generic-linux-gnu,aarch64)
-
-modduo:
-	$(MAKE) $(call MOD_ENVIRONMENT,$(WORKDIR)/modduo-static,arm-mod-linux-gnueabihf.static,arm)
-
-modduo-new:
-	$(MAKE) $(call MOD_ENVIRONMENT,$(WORKDIR)/modduo-new,arm-modaudio-linux-gnueabihf,arm)
-
-modduox:
-	$(MAKE) $(call MOD_ENVIRONMENT,$(WORKDIR)/modduox-static,aarch64-mod-linux-gnueabi.static,aarch64)
-
-modduox-new:
-	$(MAKE) $(call MOD_ENVIRONMENT,$(WORKDIR)/modduox-new,aarch64-modaudio-linux-gnueabi,aarch64)
-
-moddwarf:
-	$(MAKE) $(call MOD_ENVIRONMENT,$(WORKDIR)/moddwarf,aarch64-mod-linux-gnu,aarch64)
-
-moddwarf-new:
-	$(MAKE) $(call MOD_ENVIRONMENT,$(WORKDIR)/moddwarf-new,aarch64-modaudio-linux-gnu,aarch64)
-
-modpush:
-	tar -C bin -chz $(subst bin/,,$(wildcard bin/*.lv2)) | base64 | curl -F 'package=@-' http://192.168.51.1/sdk/install && echo
+	$(MAKE) $(call DG_BUILDER_ENVIRONMENT,$(WORKDIR)/darkglass-anagram-gcc15,aarch64-darkglass.gcc15-linux-gnu,aarch64)
 
 ifneq (,$(findstring darkglass-anagram-,$(MAKECMDGOALS)))
 $(MAKECMDGOALS):
-	$(MAKE) $(call MOD_ENVIRONMENT,$(WORKDIR)/darkglass-anagram,aarch64-modaudio.generic-linux-gnu,aarch64) $(subst darkglass-anagram-,,$(MAKECMDGOALS))
-endif
-
-ifneq (,$(findstring modduo-new-,$(MAKECMDGOALS)))
-$(MAKECMDGOALS):
-	$(MAKE) $(call MOD_ENVIRONMENT,$(WORKDIR)/modduo-new,arm-modaudio-linux-gnueabihf,arm) $(subst modduo-new-,,$(MAKECMDGOALS))
-else ifneq (,$(findstring modduo-,$(filter-out modduo-new,$(MAKECMDGOALS))))
-$(MAKECMDGOALS):
-	$(MAKE) $(call MOD_ENVIRONMENT,$(WORKDIR)/modduo-static,arm-mod-linux-gnueabihf.static,arm) $(subst modduo-,,$(MAKECMDGOALS))
-endif
-
-ifneq (,$(findstring modduox-new-,$(MAKECMDGOALS)))
-$(MAKECMDGOALS):
-	$(MAKE) $(call MOD_ENVIRONMENT,$(WORKDIR)/modduox-new,aarch64-modaudio-linux-gnueabi,aarch64) $(subst modduox-new-,,$(MAKECMDGOALS))
-else ifneq (,$(findstring modduox-,$(filter-out modduox-new,$(MAKECMDGOALS))))
-$(MAKECMDGOALS):
-	$(MAKE) $(call MOD_ENVIRONMENT,$(WORKDIR)/modduox-static,aarch64-mod-linux-gnueabi.static,aarch64) $(subst modduox-,,$(MAKECMDGOALS))
-endif
-
-ifneq (,$(findstring moddwarf-new-,$(MAKECMDGOALS)))
-$(MAKECMDGOALS):
-	$(MAKE) $(call MOD_ENVIRONMENT,$(WORKDIR)/moddwarf-new,aarch64-modaudio-linux-gnu,aarch64) $(subst moddwarf-new-,,$(MAKECMDGOALS))
-else ifneq (,$(findstring moddwarf-,$(filter-out moddwarf-new,$(MAKECMDGOALS))))
-$(MAKECMDGOALS):
-	$(MAKE) $(call MOD_ENVIRONMENT,$(WORKDIR)/moddwarf,aarch64-mod-linux-gnu,aarch64) $(subst moddwarf-,,$(MAKECMDGOALS))
+	$(MAKE) $(call DG_BUILDER_ENVIRONMENT,$(WORKDIR)/darkglass-anagram-gcc15,aarch64-darkglass.gcc15-linux-gnu,aarch64) $(subst darkglass-anagram-,,$(MAKECMDGOALS))
 endif
 
 # ---------------------------------------------------------------------------------------------------------------------
