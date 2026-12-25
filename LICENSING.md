@@ -41,5 +41,4 @@ With the Xaymar's work, both open-source and proprietary plugins can be created 
 
 Contrary to most plugins, DPF does not use the official VST3 SDK.  
 Instead, the API definitions are provided by the [travesty](distrho/src/travesty/) sub-project, licensed in the same way as DPF.
-This allows us to freely build plugins without being encumbered by restrictive licensing deals.  
 It makes the internal implementation much harder for DPF, but this is not an issue for external developers.
