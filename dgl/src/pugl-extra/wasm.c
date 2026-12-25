@@ -1123,8 +1123,11 @@ puglPaste(PuglView* const view)
 
   const PuglDataOfferEvent offer = {
     PUGL_DATA_OFFER,
-    0,
+    0U,
     emscripten_get_now() / 1e3,
+    0.0,
+    0.0,
+    PUGL_CLIPBOARD_GENERAL
   };
 
   PuglEvent offerEvent;
@@ -1136,17 +1139,25 @@ puglPaste(PuglView* const view)
 PuglStatus
 puglAcceptOffer(PuglView* const                 view,
                 const PuglDataOfferEvent* const offer,
-                const uint32_t                  typeIndex)
+                const uint32_t                  typeIndex,
+                PuglDataAction                  action,
+                const int                       regionX,
+                const int                       regionY,
+                const unsigned                  regionWidth,
+                const unsigned                  regionHeight)
 {
-  if (typeIndex != 0) {
+  if (offer->clipboard != PUGL_CLIPBOARD_GENERAL || typeIndex != 0) {
     return PUGL_UNSUPPORTED;
   }
 
   const PuglDataEvent data = {
     PUGL_DATA,
-    0,
+    0U,
     emscripten_get_now() / 1e3,
-    0,
+    0.0,
+    0.0,
+    PUGL_CLIPBOARD_GENERAL,
+    0
   };
 
   PuglEvent dataEvent;
@@ -1178,11 +1189,16 @@ puglGetClipboard(PuglView* const view,
 }
 
 PuglStatus
-puglSetClipboard(PuglView* const   view,
-                 const char* const type,
-                 const void* const data,
-                 const size_t      len)
+puglSetClipboard(PuglView* const     view,
+                 const PuglClipboard clipboard,
+                 const char* const   type,
+                 const void* const   data,
+                 const size_t        len)
 {
+  if (clipboard != PUGL_CLIPBOARD_GENERAL) {
+    return PUGL_UNSUPPORTED;
+  }
+
   // only utf8 text supported for now
   if (type != NULL && strcmp(type, "text/plain") != 0) {
     return PUGL_UNSUPPORTED;
