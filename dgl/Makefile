@@ -152,8 +152,10 @@ endif
 ifeq ($(HAVE_OPENGL),true)
 TARGETS += $(BUILD_DIR)/libdgl-gles2.a
 TARGETS += $(BUILD_DIR)/libdgl-gles3.a
+ifneq ($(WASM),true)
 TARGETS += $(BUILD_DIR)/libdgl-opengl.a
 TARGETS += $(BUILD_DIR)/libdgl-opengl3.a
+endif
 endif
 
 ifeq ($(HAVE_STUB),true)
