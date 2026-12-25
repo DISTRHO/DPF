@@ -138,7 +138,7 @@ LINK_FLAGS += -ldl
 endif
 endif
 
-ifneq (,$(findstring _DARKGLASS_DEVICE_PABLITO,$(CFLAGS)))
+ifeq ($(DG_BUILDER),true)
 LINK_FLAGS += -lnickel
 endif
 

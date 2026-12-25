@@ -836,7 +836,11 @@ features:
 	$(call print_available,HAVE_XRANDR)
 
 # ---------------------------------------------------------------------------------------------------------------------
-# Extra rules for MOD Audio stuff
+# Extra rules for Anagram stuff
+
+ifneq (,$(findstring _DARKGLASS_DEVICE_PABLITO,$(CFLAGS)))
+DG_BUILDER = true
+endif
 
 # NOTE: path must be absolute
 WORKDIR ?= $(HOME)/darkglass-linux-workdir
