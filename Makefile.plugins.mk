@@ -138,6 +138,10 @@ LINK_FLAGS += -ldl
 endif
 endif
 
+ifneq (,$(findstring _DARKGLASS_DEVICE_PABLITO,$(CFLAGS)))
+LINK_FLAGS += -lnickel
+endif
+
 # ---------------------------------------------------------------------------------------------------------------------
 # JACK/Standalone setup
 
