@@ -568,8 +568,10 @@ endif # HAVE_OPENGL
 # ---------------------------------------------------------------------------------------------------------------------
 # Set Stub specific stuff
 
-ifeq ($(HAIKU_OR_MACOS_OR_WASM_OR_WINDOWS),true)
+ifeq ($(HAIKU_OR_MACOS_OR_OR_WINDOWS),true)
 HAVE_STUB = true
+else ifeq ($(WASM),true)
+HAVE_STUB = false
 else
 HAVE_STUB = $(HAVE_X11)
 endif
