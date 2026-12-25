@@ -303,8 +303,9 @@ endif
 endif
 
 ifeq ($(UI_TYPE),external)
-DGL_FLAGS += -DDGL_EXTERNAL -DHAVE_DGL
+DGL_FLAGS += -DDGL_EXTERNAL
 ifeq ($(HAVE_STUB),true)
+DGL_FLAGS += -DHAVE_DGL
 DGL_FLAGS += $(STUB_FLAGS)
 DGL_LIBS  += $(STUB_LIBS)
 DGL_LIB    = $(DGL_BUILD_DIR)/libdgl-stub.a
@@ -315,8 +316,9 @@ endif
 endif
 
 ifeq ($(UI_TYPE),webview)
-DGL_FLAGS += -DDGL_EXTERNAL -DHAVE_DGL
+DGL_FLAGS += -DDGL_EXTERNAL
 ifeq ($(HAVE_STUB),true)
+DGL_FLAGS += -DHAVE_DGL
 DGL_FLAGS += $(STUB_FLAGS)
 DGL_LIBS  += $(STUB_LIBS)
 DGL_LIB    = $(DGL_BUILD_DIR)/libdgl-stub.a
