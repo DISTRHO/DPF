@@ -69,7 +69,7 @@ jobs:
         submodules: recursive
     - name: Configure
       run: |
-       cmake -S . -B build -G"Visual Studio 17 2022" -A"Win32" -DCMAKE_BUILD_TYPE="Release"
+       cmake -S . -B build -A"Win32"
     - name: Build
       run: cmake --build build --config "Release" -j 2
     - name: Show built files
@@ -88,7 +88,7 @@ jobs:
         submodules: recursive
     - name: Configure CMake
       run: |
-       cmake -S . -B build -G"Visual Studio 17 2022" -A"x64" -DCMAKE_BUILD_TYPE="Release"
+       cmake -S . -B build -A"x64"
     - name: Build all
       run: cmake --build build --config "Release" -j 2
     - name: Show built files
@@ -107,7 +107,7 @@ jobs:
         submodules: recursive
     - name: Configure CMake
       run: |
-       cmake -S . -B build -G"Visual Studio 17 2022" -A"ARM64" -DCMAKE_BUILD_TYPE="Release"
+       cmake -S . -B build -A"ARM64"
     - name: Build all
       run: cmake --build build --config "Release" -j 2
     - name: Show built files
