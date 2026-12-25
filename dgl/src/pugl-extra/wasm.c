@@ -1167,24 +1167,34 @@ puglAcceptOffer(PuglView* const                 view,
 }
 
 uint32_t
-puglGetNumClipboardTypes(const PuglView* const view)
+puglGetNumClipboardTypes(const PuglView* const view,
+                         const PuglClipboard   clipboard)
 {
-  return view->impl->clipboardData != NULL ? 1u : 0u;
+  return clipboard == PUGL_CLIPBOARD_GENERAL && view->impl->clipboardData != NULL ? 1u : 0u;
 }
 
 const char*
-puglGetClipboardType(const PuglView* const view, const uint32_t typeIndex)
+puglGetClipboardType(const PuglView* const view,
+                     const PuglClipboard   clipboard,
+                     const uint32_t        typeIndex)
 {
-  return (typeIndex == 0 && view->impl->clipboardData != NULL)
+  return (clipboard == PUGL_CLIPBOARD_GENERAL &&
+          typeIndex == 0 &&
+          view->impl->clipboardData != NULL)
            ? "text/plain"
            : NULL;
 }
 
 const void*
-puglGetClipboard(PuglView* const view,
-                 const uint32_t  typeIndex,
-                 size_t* const   len)
+puglGetClipboard(PuglView* const     view,
+                 const PuglClipboard clipboard,
+                 const uint32_t      typeIndex,
+                 size_t* const       len)
 {
+  if (clipboard != PUGL_CLIPBOARD_GENERAL) {
+    return NULL;
+  }
+
   return view->impl->clipboardData;
 }
 
