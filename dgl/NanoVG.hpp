@@ -1006,6 +1006,15 @@ public:
     */
     explicit NanoBaseWidget(NanoBaseWidget<TopLevelWidget>* parentWidget);
 
+  #ifdef DGL_USE_NANOVG_FBO
+   /**
+      Constructor for a NanoSubWidget reusing a parent top-level-widget nanovg context, with an underlying framebuffer.
+    */
+    explicit NanoBaseWidget(NanoBaseWidget<TopLevelWidget>* parentWidget,
+                            FramebufferCallback* framebufferCallback,
+                            int flags = CREATE_ANTIALIAS);
+  #endif
+
    /**
       Constructor for a NanoTopLevelWidget.
       @see CreateFlags

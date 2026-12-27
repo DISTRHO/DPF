@@ -1219,6 +1219,25 @@ NanoBaseWidget<SubWidget>::NanoBaseWidget(NanoTopLevelWidget* const parentWidget
 }
 
 #ifdef DGL_USE_NANOVG_FBO
+template <>
+NanoBaseWidget<SubWidget>::NanoBaseWidget(NanoTopLevelWidget* const parentWidget,
+                                          FramebufferCallback* const framebufferCallback,
+                                          const int flags)
+    : SubWidget(parentWidget),
+      NanoVG(parentWidget->getContext(), flags),
+     #ifdef DGL_USE_NANOVG_FBO
+      fFramebufferCallback(framebufferCallback),
+      fFramebufferContext(getContext()),
+      fFramebuffer(nullptr),
+     #endif
+      fUsingParentContext(true)
+{
+    fContext = parentWidget->getContext();
+    setSkipDrawing();
+}
+#endif
+
+#ifdef DGL_USE_NANOVG_FBO
 static bool framebufferSizeMatches(NVGLUframebuffer* const fb, const int width, const int height)
 {
     int w, h;
